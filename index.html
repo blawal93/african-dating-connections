@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>African Dating Connections - Find Your Perfect Match</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+    const Heart = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    );
+
+    const Users = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+    );
+
+    const Shield = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+    );
+
+    const Star = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+    );
+
+    const Menu = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    );
+
+    const X = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    );
+
+    const ChevronRight = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    );
+
+    const Camera = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+        <circle cx="12" cy="13" r="4"></circle>
+      </svg>
+    );
+
+    const CreditCard = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+        <line x1="1" y1="10" x2="23" y2="10"></line>
+      </svg>
+    );
+
+    const Check = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    );
+
+    // Main App Component
+    function AfricanDatingConnections() {
+      const [currentPage, setCurrentPage] = useState('landing');
+      const [isLoggedIn, setIsLoggedIn] = useState(false);
+      const [isAdmin, setIsAdmin] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [userData, setUserData] = useState({
+        name: 'Sarah Okonkwo',
+        age: 28,
+        location: 'Lagos, Nigeria',
+        bio: '',
+        interests: [],
+        photos: [],
+        subscription: 'free'
+      });
+
+      const navigate = (page) => {
+        setCurrentPage(page);
+        setMobileMenuOpen(false);
+        window.scrollTo(0, 0);
+      };
+
+      const renderPage = () => {
+        switch(currentPage) {
+          case 'landing': return <LandingPage navigate={navigate} setIsLoggedIn={setIsLoggedIn} />;
+          case 'login': return <LoginPage navigate={navigate} setIsLoggedIn={setIsLoggedIn} setIsAdmin={setIsAdmin} />;
+          case 'register': return <RegisterPage navigate={navigate} setIsLoggedIn={setIsLoggedIn} />;
+          case 'dashboard': return <Dashboard navigate={navigate} userData={userData} />;
+          case 'profile': return <ProfileCreation navigate={navigate} userData={userData} setUserData={setUserData} />;
+          case 'browse': return <BrowseProfiles navigate={navigate} userData={userData} />;
+          case 'subscription': return <SubscriptionPage navigate={navigate} userData={userData} setUserData={setUserData} />;
+          case 'admin': return <AdminPanel navigate={navigate} />;
+          default: return <LandingPage navigate={navigate} setIsLoggedIn={setIsLoggedIn} />;
+        }
+      };
+
+      return (
+        <div className="app-container">
+          <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+            * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+            }
+
+            :root {
+              --primary-blue: #1B4B7F;
+              --secondary-blue: #2C6BAF;
+              --light-blue: #E8F2FF;
+              --accent-red: #C8102E;
+              --dark-red: #8B0000;
+              --gold: #D4AF37;
+              --text-dark: #1a1a1a;
+              --text-light: #666;
+              --background: #FFFFFF;
+              --background-alt: #F8F9FA;
+            }
+
+            body {
+              font-family: 'Montserrat', sans-serif;
+              color: var(--text-dark);
+              background: var(--background);
+              line-height: 1.6;
+              overflow-x: hidden;
+            }
+
+            .app-container {
+              min-height: 100vh;
+            }
+
+            .animated-bg {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              z-index: -1;
+              background: linear-gradient(135deg, var(--light-blue) 0%, #ffffff 50%, #FFE8E8 100%);
+              opacity: 0.5;
+            }
+
+            .animated-bg::before {
+              content: '';
+              position: absolute;
+              width: 800px;
+              height: 800px;
+              background: radial-gradient(circle, var(--secondary-blue) 0%, transparent 70%);
+              border-radius: 50%;
+              top: -400px;
+              right: -400px;
+              opacity: 0.1;
+              animation: float 20s ease-in-out infinite;
+            }
+
+            .animated-bg::after {
+              content: '';
+              position: absolute;
+              width: 600px;
+              height: 600px;
+              background: radial-gradient(circle, var(--accent-red) 0%, transparent 70%);
+              border-radius: 50%;
+              bottom: -300px;
+              left: -300px;
+              opacity: 0.1;
+              animation: float 15s ease-in-out infinite reverse;
+            }
+
+            @keyframes float {
+              0%, 100% { transform: translate(0, 0) rotate(0deg); }
+              33% { transform: translate(50px, -50px) rotate(120deg); }
+              66% { transform: translate(-30px, 30px) rotate(240deg); }
+            }
+
+            .header {
+              position: fixed;
+              top: 0;
+              left: 0;
+              right: 0;
+              background: rgba(255, 255, 255, 0.98);
+              backdrop-filter: blur(10px);
+              padding: 1.2rem 0;
+              z-index: 1000;
+              box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+              border-bottom: 1px solid rgba(27, 75, 127, 0.1);
+            }
+
+            .header-content {
+              max-width: 1400px;
+              margin: 0 auto;
+              padding: 0 2rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            }
+
+            .logo {
+              font-family: 'Playfair Display', serif;
+              font-size: 1.8rem;
+              font-weight: 700;
+              background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              cursor: pointer;
+            }
+
+            .nav {
+              display: flex;
+              gap: 2.5rem;
+              align-items: center;
+            }
+
+            .nav-link {
+              color: var(--text-dark);
+              text-decoration: none;
+              font-weight: 500;
+              font-size: 0.95rem;
+              transition: all 0.3s ease;
+              position: relative;
+              cursor: pointer;
+            }
+
+            .nav-link::after {
+              content: '';
+              position: absolute;
+              bottom: -5px;
+              left: 0;
+              width: 0;
+              height: 2px;
+              background: var(--accent-red);
+              transition: width 0.3s ease;
+            }
+
+            .nav-link:hover::after {
+              width: 100%;
+            }
+
+            .nav-link:hover {
+              color: var(--accent-red);
+            }
+
+            .btn {
+              padding: 0.75rem 2rem;
+              border-radius: 50px;
+              font-weight: 600;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              border: none;
+              font-size: 0.95rem;
+              display: inline-flex;
+              align-items: center;
+              gap: 0.5rem;
+            }
+
+            .btn-primary {
+              background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+              color: white;
+              box-shadow: 0 4px 15px rgba(27, 75, 127, 0.3);
+            }
+
+            .btn-primary:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 6px 25px rgba(27, 75, 127, 0.4);
+            }
+
+            .btn-secondary {
+              background: linear-gradient(135deg, var(--accent-red), var(--dark-red));
+              color: white;
+              box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
+            }
+
+            .btn-secondary:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 6px 25px rgba(200, 16, 46, 0.4);
+            }
+
+            .btn-outline {
+              background: transparent;
+              border: 2px solid var(--primary-blue);
+              color: var(--primary-blue);
+            }
+
+            .btn-outline:hover {
+              background: var(--primary-blue);
+              color: white;
+            }
+
+            .mobile-menu-btn {
+              display: none;
+              background: none;
+              border: none;
+              cursor: pointer;
+              color: var(--primary-blue);
+            }
+
+            .hero {
+              min-height: 100vh;
+              display: flex;
+              align-items: center;
+              padding-top: 80px;
+            }
+
+            .hero-content {
+              max-width: 1400px;
+              margin: 0 auto;
+              padding: 2rem;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 4rem;
+              align-items: center;
+            }
+
+            .hero-text {
+              animation: slideInLeft 0.8s ease-out;
+            }
+
+            @keyframes slideInLeft {
+              from {
+                opacity: 0;
+                transform: translateX(-50px);
+              }
+              to {
+                opacity: 1;
+                transform: translateX(0);
+              }
+            }
+
+            .hero-title {
+              font-family: 'Playfair Display', serif;
+              font-size: 4rem;
+              font-weight: 900;
+              line-height: 1.1;
+              margin-bottom: 1.5rem;
+              background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            }
+
+            .hero-subtitle {
+              font-size: 1.3rem;
+              color: var(--text-light);
+              margin-bottom: 2.5rem;
+              line-height: 1.8;
+            }
+
+            .hero-buttons {
+              display: flex;
+              gap: 1.5rem;
+            }
+
+            .hero-image {
+              position: relative;
+              animation: slideInRight 0.8s ease-out;
+            }
+
+            @keyframes slideInRight {
+              from {
+                opacity: 0;
+                transform: translateX(50px);
+              }
+              to {
+                opacity: 1;
+                transform: translateX(0);
+              }
+            }
+
+            .hero-image-container {
+              position: relative;
+              border-radius: 30px;
+              overflow: hidden;
+              box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            }
+
+            .hero-image-container::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: linear-gradient(135deg, rgba(27, 75, 127, 0.3), rgba(200, 16, 46, 0.3));
+              z-index: 1;
+            }
+
+            .hero-image img {
+              width: 100%;
+              height: 600px;
+              object-fit: cover;
+              display: block;
+            }
+
+            .features {
+              padding: 6rem 2rem;
+              max-width: 1400px;
+              margin: 0 auto;
+            }
+
+            .section-title {
+              font-family: 'Playfair Display', serif;
+              font-size: 3rem;
+              font-weight: 700;
+              text-align: center;
+              margin-bottom: 1rem;
+              color: var(--primary-blue);
+            }
+
+            .section-subtitle {
+              text-align: center;
+              color: var(--text-light);
+              font-size: 1.2rem;
+              margin-bottom: 4rem;
+              max-width: 600px;
+              margin-left: auto;
+              margin-right: auto;
+            }
+
+            .features-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 2.5rem;
+            }
+
+            .feature-card {
+              background: white;
+              padding: 3rem 2rem;
+              border-radius: 20px;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+              transition: all 0.4s ease;
+              border: 1px solid rgba(27, 75, 127, 0.1);
+            }
+
+            .feature-card:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            }
+
+            .feature-icon {
+              width: 70px;
+              height: 70px;
+              border-radius: 20px;
+              background: linear-gradient(135deg, var(--light-blue), rgba(200, 16, 46, 0.1));
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-bottom: 1.5rem;
+              color: var(--primary-blue);
+            }
+
+            .feature-title {
+              font-size: 1.5rem;
+              font-weight: 700;
+              margin-bottom: 1rem;
+              color: var(--primary-blue);
+            }
+
+            .feature-description {
+              color: var(--text-light);
+              line-height: 1.8;
+            }
+
+            .auth-container {
+              min-height: 100vh;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 120px 2rem 2rem;
+            }
+
+            .auth-card {
+              background: white;
+              padding: 3rem;
+              border-radius: 30px;
+              box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+              max-width: 500px;
+              width: 100%;
+              animation: fadeIn 0.5s ease-out;
+            }
+
+            @keyframes fadeIn {
+              from { opacity: 0; transform: scale(0.95); }
+              to { opacity: 1; transform: scale(1); }
+            }
+
+            .auth-title {
+              font-family: 'Playfair Display', serif;
+              font-size: 2.5rem;
+              font-weight: 700;
+              margin-bottom: 0.5rem;
+              color: var(--primary-blue);
+            }
+
+            .auth-subtitle {
+              color: var(--text-light);
+              margin-bottom: 2rem;
+            }
+
+            .form-group {
+              margin-bottom: 1.5rem;
+            }
+
+            .form-label {
+              display: block;
+              margin-bottom: 0.5rem;
+              font-weight: 600;
+              color: var(--text-dark);
+            }
+
+            .form-input {
+              width: 100%;
+              padding: 1rem;
+              border: 2px solid #e0e0e0;
+              border-radius: 12px;
+              font-size: 1rem;
+              transition: all 0.3s ease;
+              font-family: 'Montserrat', sans-serif;
+            }
+
+            .form-input:focus {
+              outline: none;
+              border-color: var(--primary-blue);
+              box-shadow: 0 0 0 3px rgba(27, 75, 127, 0.1);
+            }
+
+            .form-input::placeholder {
+              color: #aaa;
+            }
+
+            .form-link {
+              color: var(--accent-red);
+              text-decoration: none;
+              font-weight: 600;
+              cursor: pointer;
+            }
+
+            .form-link:hover {
+              text-decoration: underline;
+            }
+
+            .dashboard {
+              min-height: 100vh;
+              padding-top: 100px;
+            }
+
+            .dashboard-container {
+              max-width: 1400px;
+              margin: 0 auto;
+              padding: 2rem;
+            }
+
+            .dashboard-header {
+              background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+              color: white;
+              padding: 3rem;
+              border-radius: 30px;
+              margin-bottom: 3rem;
+              position: relative;
+              overflow: hidden;
+            }
+
+            .dashboard-header::before {
+              content: '';
+              position: absolute;
+              top: -50%;
+              right: -50%;
+              width: 100%;
+              height: 100%;
+              background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+              border-radius: 50%;
+            }
+
+            .welcome-text {
+              font-family: 'Playfair Display', serif;
+              font-size: 2.5rem;
+              font-weight: 700;
+              margin-bottom: 0.5rem;
+              position: relative;
+            }
+
+            .dashboard-subtitle {
+              font-size: 1.1rem;
+              opacity: 0.9;
+              position: relative;
+            }
+
+            .dashboard-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 2rem;
+              margin-bottom: 3rem;
+            }
+
+            .dashboard-card {
+              background: white;
+              padding: 2rem;
+              border-radius: 20px;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+              transition: all 0.3s ease;
+              cursor: pointer;
+              border: 1px solid rgba(27, 75, 127, 0.1);
+            }
+
+            .dashboard-card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+            }
+
+            .card-icon {
+              width: 60px;
+              height: 60px;
+              border-radius: 15px;
+              background: linear-gradient(135deg, var(--light-blue), rgba(200, 16, 46, 0.1));
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-bottom: 1rem;
+              color: var(--primary-blue);
+            }
+
+            .card-title {
+              font-size: 1.3rem;
+              font-weight: 700;
+              margin-bottom: 0.5rem;
+              color: var(--primary-blue);
+            }
+
+            .card-description {
+              color: var(--text-light);
+            }
+
+            .profiles-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+              gap: 2rem;
+            }
+
+            .profile-card {
+              background: white;
+              border-radius: 20px;
+              overflow: hidden;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+              transition: all 0.3s ease;
+              cursor: pointer;
+            }
+
+            .profile-card:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            }
+
+            .profile-image {
+              width: 100%;
+              height: 320px;
+              object-fit: cover;
+              background: linear-gradient(135deg, var(--light-blue), rgba(200, 16, 46, 0.1));
+            }
+
+            .profile-info {
+              padding: 1.5rem;
+            }
+
+            .profile-name {
+              font-size: 1.4rem;
+              font-weight: 700;
+              margin-bottom: 0.5rem;
+              color: var(--primary-blue);
+            }
+
+            .profile-details {
+              color: var(--text-light);
+              margin-bottom: 1rem;
+            }
+
+            .profile-badges {
+              display: flex;
+              gap: 0.5rem;
+              flex-wrap: wrap;
+            }
+
+            .badge {
+              padding: 0.4rem 1rem;
+              border-radius: 20px;
+              font-size: 0.85rem;
+              font-weight: 600;
+              background: var(--light-blue);
+              color: var(--primary-blue);
+            }
+
+            .badge-premium {
+              background: linear-gradient(135deg, var(--gold), #FFD700);
+              color: #000;
+            }
+
+            .plans-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+              gap: 2rem;
+              margin-top: 3rem;
+            }
+
+            .plan-card {
+              background: white;
+              padding: 3rem 2rem;
+              border-radius: 30px;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+              transition: all 0.3s ease;
+              border: 2px solid transparent;
+              position: relative;
+            }
+
+            .plan-card:hover {
+              border-color: var(--primary-blue);
+              transform: scale(1.05);
+              box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            }
+
+            .plan-featured {
+              border-color: var(--accent-red);
+              transform: scale(1.05);
+            }
+
+            .plan-badge {
+              position: absolute;
+              top: -15px;
+              right: 30px;
+              background: linear-gradient(135deg, var(--accent-red), var(--dark-red));
+              color: white;
+              padding: 0.5rem 1.5rem;
+              border-radius: 20px;
+              font-weight: 700;
+              font-size: 0.9rem;
+            }
+
+            .plan-name {
+              font-family: 'Playfair Display', serif;
+              font-size: 2rem;
+              font-weight: 700;
+              margin-bottom: 1rem;
+              color: var(--primary-blue);
+            }
+
+            .plan-price {
+              font-size: 3rem;
+              font-weight: 900;
+              color: var(--accent-red);
+              margin-bottom: 0.5rem;
+            }
+
+            .plan-period {
+              color: var(--text-light);
+              margin-bottom: 2rem;
+            }
+
+            .plan-features {
+              list-style: none;
+              margin-bottom: 2rem;
+            }
+
+            .plan-features li {
+              padding: 0.8rem 0;
+              display: flex;
+              align-items: center;
+              gap: 0.8rem;
+              border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .plan-features li svg {
+              color: var(--accent-red);
+              flex-shrink: 0;
+            }
+
+            .admin-panel {
+              padding-top: 100px;
+              min-height: 100vh;
+            }
+
+            .admin-container {
+              max-width: 1400px;
+              margin: 0 auto;
+              padding: 2rem;
+            }
+
+            .stats-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+              gap: 2rem;
+              margin-bottom: 3rem;
+            }
+
+            .stat-card {
+              background: white;
+              padding: 2rem;
+              border-radius: 20px;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+              text-align: center;
+            }
+
+            .stat-value {
+              font-size: 3rem;
+              font-weight: 900;
+              background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              margin-bottom: 0.5rem;
+            }
+
+            .stat-label {
+              color: var(--text-light);
+              font-weight: 600;
+              text-transform: uppercase;
+              font-size: 0.9rem;
+              letter-spacing: 1px;
+            }
+
+            .data-table {
+              background: white;
+              border-radius: 20px;
+              overflow: hidden;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            }
+
+            .table-header {
+              background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+              color: white;
+              padding: 1.5rem 2rem;
+              font-weight: 700;
+              font-size: 1.2rem;
+            }
+
+            table {
+              width: 100%;
+              border-collapse: collapse;
+            }
+
+            thead {
+              background: var(--background-alt);
+            }
+
+            th {
+              padding: 1rem 2rem;
+              text-align: left;
+              font-weight: 700;
+              color: var(--primary-blue);
+              text-transform: uppercase;
+              font-size: 0.85rem;
+              letter-spacing: 1px;
+            }
+
+            td {
+              padding: 1rem 2rem;
+              border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            tr:hover {
+              background: var(--background-alt);
+            }
+
+            @media (max-width: 968px) {
+              .nav {
+                display: none;
+              }
+
+              .mobile-menu-btn {
+                display: block;
+              }
+
+              .mobile-menu {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: 80%;
+                max-width: 400px;
+                background: white;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+                padding: 2rem;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                z-index: 2000;
+              }
+
+              .mobile-menu.open {
+                transform: translateX(0);
+              }
+
+              .mobile-nav {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 3rem;
+              }
+
+              .hero-content {
+                grid-template-columns: 1fr;
+              }
+
+              .hero-title {
+                font-size: 2.5rem;
+              }
+
+              .hero-buttons {
+                flex-direction: column;
+              }
+            }
+
+            @media (max-width: 640px) {
+              .hero-title {
+                font-size: 2rem;
+              }
+
+              .section-title {
+                font-size: 2rem;
+              }
+            }
+          `}</style>
+
+          <div className="animated-bg"></div>
+
+          {currentPage !== 'login' && currentPage !== 'register' && (
+            <header className="header">
+              <div className="header-content">
+                <div className="logo" onClick={() => navigate('landing')}>
+                  <Heart size={32} />
+                  African Dating Connections
+                </div>
+                <nav className="nav">
+                  {!isLoggedIn ? (
+                    <>
+                      <span className="nav-link" onClick={() => navigate('landing')}>Home</span>
+                      <span className="nav-link">About</span>
+                      <span className="nav-link">How It Works</span>
+                      <button className="btn btn-outline" onClick={() => navigate('login')}>Login</button>
+                      <button className="btn btn-primary" onClick={() => navigate('register')}>Join Now</button>
+                    </>
+                  ) : (
+                    <>
+                      <span className="nav-link" onClick={() => navigate('dashboard')}>Dashboard</span>
+                      <span className="nav-link" onClick={() => navigate('browse')}>Browse</span>
+                      <span className="nav-link" onClick={() => navigate('profile')}>Profile</span>
+                      {isAdmin && <span className="nav-link" onClick={() => navigate('admin')}>Admin</span>}
+                      <button className="btn btn-secondary" onClick={() => {
+                        setIsLoggedIn(false);
+                        setIsAdmin(false);
+                        navigate('landing');
+                      }}>Logout</button>
+                    </>
+                  )}
+                </nav>
+                <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(true)}>
+                  <Menu size={28} />
+                </button>
+              </div>
+            </header>
+          )}
+
+          {mobileMenuOpen && (
+            <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
+              <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(false)} style={{position: 'absolute', top: '1rem', right: '1rem'}}>
+                <X size={28} />
+              </button>
+              <div className="mobile-nav">
+                {!isLoggedIn ? (
+                  <>
+                    <span className="nav-link" onClick={() => navigate('landing')}>Home</span>
+                    <span className="nav-link">About</span>
+                    <span className="nav-link">How It Works</span>
+                    <button className="btn btn-outline" onClick={() => navigate('login')}>Login</button>
+                    <button className="btn btn-primary" onClick={() => navigate('register')}>Join Now</button>
+                  </>
+                ) : (
+                  <>
+                    <span className="nav-link" onClick={() => navigate('dashboard')}>Dashboard</span>
+                    <span className="nav-link" onClick={() => navigate('browse')}>Browse</span>
+                    <span className="nav-link" onClick={() => navigate('profile')}>Profile</span>
+                    {isAdmin && <span className="nav-link" onClick={() => navigate('admin')}>Admin</span>}
+                    <button className="btn btn-secondary" onClick={() => {
+                      setIsLoggedIn(false);
+                      setIsAdmin(false);
+                      navigate('landing');
+                    }}>Logout</button>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
+          {renderPage()}
+        </div>
+      );
+    }
+
+    function LandingPage({ navigate, setIsLoggedIn }) {
+      return (
+        <>
+          <section className="hero">
+            <div className="hero-content">
+              <div className="hero-text">
+                <h1 className="hero-title">Find Your Perfect Match in Africa</h1>
+                <p className="hero-subtitle">
+                  Connect with authentic African singles who share your values, culture, and dreams. 
+                  Start your journey to meaningful relationships today.
+                </p>
+                <div className="hero-buttons">
+                  <button className="btn btn-primary" onClick={() => navigate('register')}>
+                    Get Started Free <ChevronRight size={20} />
+                  </button>
+                  <button className="btn btn-outline">Learn More</button>
+                </div>
+              </div>
+              <div className="hero-image">
+                <div className="hero-image-container">
+                  <img 
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect fill='%23E8F2FF' width='600' height='600'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='%231B4B7F'%3EHappy Couple%3C/text%3E%3C/svg%3E"
+                    alt="Happy couple"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="features">
+            <h2 className="section-title">Why Choose Us</h2>
+            <p className="section-subtitle">
+              We provide the best platform for African singles to connect and build lasting relationships
+            </p>
+            <div className="features-grid">
+              <div className="feature-card">
+                <div className="feature-icon">
+                  <Shield size={32} />
+                </div>
+                <h3 className="feature-title">Safe & Secure</h3>
+                <p className="feature-description">
+                  Your privacy and safety are our top priorities. All profiles are verified and monitored.
+                </p>
+              </div>
+              <div className="feature-card">
+                <div className="feature-icon">
+                  <Users size={32} />
+                </div>
+                <h3 className="feature-title">Verified Profiles</h3>
+                <p className="feature-description">
+                  Connect with genuine people. Every profile is manually reviewed and verified.
+                </p>
+              </div>
+              <div className="feature-card">
+                <div className="feature-icon">
+                  <Heart size={32} />
+                </div>
+                <h3 className="feature-title">Quality Matches</h3>
+                <p className="feature-description">
+                  Our advanced algorithm finds compatible matches based on your preferences and values.
+                </p>
+              </div>
+              <div className="feature-card">
+                <div className="feature-icon">
+                  <Star size={32} />
+                </div>
+                <h3 className="feature-title">Success Stories</h3>
+                <p className="feature-description">
+                  Join thousands of successful couples who found love through our platform.
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
+      );
+    }
+
+    function LoginPage({ navigate, setIsLoggedIn, setIsAdmin }) {
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+
+      const handleLogin = (e) => {
+        e.preventDefault();
+        if (email === 'admin@adc.com') {
+          setIsAdmin(true);
+        }
+        setIsLoggedIn(true);
+        navigate('dashboard');
+      };
+
+      return (
+        <div className="auth-container">
+          <div className="auth-card">
+            <h1 className="auth-title">Welcome Back</h1>
+            <p className="auth-subtitle">Login to continue your journey</p>
+            <form onSubmit={handleLogin}>
+              <div className="form-group">
+                <label className="form-label">Email Address</label>
+                <input 
+                  type="email" 
+                  className="form-input" 
+                  placeholder="your.email@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Password</label>
+                <input 
+                  type="password" 
+                  className="form-input" 
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="form-group" style={{textAlign: 'right'}}>
+                <span className="form-link">Forgot Password?</span>
+              </div>
+              <button type="submit" className="btn btn-primary" style={{width: '100%', marginTop: '1rem'}}>
+                Login
+              </button>
+              <p style={{textAlign: 'center', marginTop: '1.5rem', color: 'var(--text-light)'}}>
+                Don't have an account? <span className="form-link" onClick={() => navigate('register')}>Sign Up</span>
+              </p>
+              <p style={{textAlign: 'center', marginTop: '1rem', fontSize: '0.85rem', color: 'var(--text-light)'}}>
+                Demo: Use admin@adc.com to login as admin
+              </p>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    function RegisterPage({ navigate, setIsLoggedIn }) {
+      const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+        age: '',
+        gender: ''
+      });
+
+      const handleRegister = (e) => {
+        e.preventDefault();
+        setIsLoggedIn(true);
+        navigate('profile');
+      };
+
+      return (
+        <div className="auth-container">
+          <div className="auth-card" style={{maxWidth: '600px'}}>
+            <h1 className="auth-title">Join Us Today</h1>
+            <p className="auth-subtitle">Create your account to start connecting</p>
+            <form onSubmit={handleRegister}>
+              <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem'}}>
+                <div className="form-group">
+                  <label className="form-label">Full Name</label>
+                  <input 
+                    type="text" 
+                    className="form-input" 
+                    placeholder="Your name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Age</label>
+                  <input 
+                    type="number" 
+                    className="form-input" 
+                    placeholder="25"
+                    value={formData.age}
+                    onChange={(e) => setFormData({...formData, age: e.target.value})}
+                    required
+                  />
+                </div>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Email Address</label>
+                <input 
+                  type="email" 
+                  className="form-input" 
+                  placeholder="your.email@example.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Gender</label>
+                <select 
+                  className="form-input"
+                  value={formData.gender}
+                  onChange={(e) => setFormData({...formData, gender: e.target.value})}
+                  required
+                >
+                  <option value="">Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem'}}>
+                <div className="form-group">
+                  <label className="form-label">Password</label>
+                  <input 
+                    type="password" 
+                    className="form-input" 
+                    placeholder="Create password"
+                    value={formData.password}
+                    onChange={(e) => setFormData({...formData, password: e.target.value})}
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Confirm Password</label>
+                  <input 
+                    type="password" 
+                    className="form-input" 
+                    placeholder="Confirm password"
+                    value={formData.confirmPassword}
+                    onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
+                    required
+                  />
+                </div>
+              </div>
+              <button type="submit" className="btn btn-primary" style={{width: '100%', marginTop: '1rem'}}>
+                Create Account
+              </button>
+              <p style={{textAlign: 'center', marginTop: '1.5rem', color: 'var(--text-light)'}}>
+                Already have an account? <span className="form-link" onClick={() => navigate('login')}>Login</span>
+              </p>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    function Dashboard({ navigate, userData }) {
+      return (
+        <div className="dashboard">
+          <div className="dashboard-container">
+            <div className="dashboard-header">
+              <h1 className="welcome-text">Welcome back, {userData.name}! ❤️</h1>
+              <p className="dashboard-subtitle">Ready to find your perfect match today?</p>
+            </div>
+
+            <div className="dashboard-grid">
+              <div className="dashboard-card" onClick={() => navigate('browse')}>
+                <div className="card-icon">
+                  <Users size={28} />
+                </div>
+                <h3 className="card-title">Browse Profiles</h3>
+                <p className="card-description">Discover compatible matches near you</p>
+              </div>
+
+              <div className="dashboard-card" onClick={() => navigate('profile')}>
+                <div className="card-icon">
+                  <Heart size={28} />
+                </div>
+                <h3 className="card-title">Edit Profile</h3>
+                <p className="card-description">Update your photos and information</p>
+              </div>
+
+              <div className="dashboard-card" onClick={() => navigate('subscription')}>
+                <div className="card-icon">
+                  <Star size={28} />
+                </div>
+                <h3 className="card-title">Upgrade Plan</h3>
+                <p className="card-description">Get premium features and unlimited access</p>
+              </div>
+
+              <div className="dashboard-card">
+                <div className="card-icon">
+                  <Shield size={28} />
+                </div>
+                <h3 className="card-title">Privacy Settings</h3>
+                <p className="card-description">Manage your account security</p>
+              </div>
+            </div>
+
+            <div style={{marginTop: '3rem'}}>
+              <h2 className="section-title" style={{textAlign: 'left', marginBottom: '2rem'}}>Recent Matches</h2>
+              <div className="profiles-grid">
+                {[
+                  { name: 'Amara Johnson', age: 26, location: 'Nairobi, Kenya', badge: 'Premium' },
+                  { name: 'Chidi Okafor', age: 29, location: 'Lagos, Nigeria', badge: 'Verified' },
+                  { name: 'Zara Mensah', age: 24, location: 'Accra, Ghana', badge: 'Premium' }
+                ].map((profile, idx) => (
+                  <div key={idx} className="profile-card">
+                    <div className="profile-image" />
+                    <div className="profile-info">
+                      <h3 className="profile-name">{profile.name}</h3>
+                      <p className="profile-details">{profile.age} • {profile.location}</p>
+                      <div className="profile-badges">
+                        <span className={profile.badge === 'Premium' ? 'badge badge-premium' : 'badge'}>{profile.badge}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ProfileCreation({ navigate, userData, setUserData }) {
+      return (
+        <div className="dashboard">
+          <div className="dashboard-container">
+            <h1 className="section-title" style={{textAlign: 'left', marginBottom: '2rem'}}>Complete Your Profile</h1>
+            
+            <div style={{background: 'white', padding: '3rem', borderRadius: '30px', boxShadow: '0 10px 40px rgba(0, 0, 0, 0.08)'}}>
+              <div className="form-group">
+                <label className="form-label">Profile Photo</label>
+                <div style={{
+                  width: '200px',
+                  height: '200px',
+                  borderRadius: '20px',
+                  background: 'var(--light-blue)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  border: '3px dashed var(--primary-blue)',
+                  marginBottom: '2rem'
+                }}>
+                  <div style={{textAlign: 'center'}}>
+                    <Camera size={48} color="var(--primary-blue)" />
+                    <p style={{marginTop: '1rem', color: 'var(--primary-blue)', fontWeight: '600'}}>Upload Photo</p>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem'}}>
+                <div className="form-group">
+                  <label className="form-label">Full Name</label>
+                  <input type="text" className="form-input" value={userData.name} onChange={(e) => setUserData({...userData, name: e.target.value})} />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Age</label>
+                  <input type="number" className="form-input" value={userData.age} onChange={(e) => setUserData({...userData, age: e.target.value})} />
+                </div>
+              </div>
+
+              <div className="form-group" style={{marginBottom: '2rem'}}>
+                <label className="form-label">Location</label>
+                <input type="text" className="form-input" value={userData.location} onChange={(e) => setUserData({...userData, location: e.target.value})} />
+              </div>
+
+              <div className="form-group" style={{marginBottom: '2rem'}}>
+                <label className="form-label">About Me</label>
+                <textarea 
+                  className="form-input" 
+                  rows="5" 
+                  placeholder="Tell us about yourself, your interests, and what you're looking for..."
+                  value={userData.bio}
+                  onChange={(e) => setUserData({...userData, bio: e.target.value})}
+                />
+              </div>
+
+              <div className="form-group" style={{marginBottom: '2rem'}}>
+                <label className="form-label">Interests (Select all that apply)</label>
+                <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1rem'}}>
+                  {['Travel', 'Music', 'Sports', 'Reading', 'Cooking', 'Dancing', 'Movies', 'Art'].map(interest => (
+                    <span key={interest} className="badge" style={{cursor: 'pointer', padding: '0.8rem 1.5rem'}}>
+                      {interest}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{display: 'flex', gap: '1rem', marginTop: '3rem'}}>
+                <button className="btn btn-primary" onClick={() => navigate('dashboard')}>
+                  Save Profile
+                </button>
+                <button className="btn btn-outline" onClick={() => navigate('dashboard')}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function BrowseProfiles({ navigate, userData }) {
+      const profiles = [
+        { name: 'Amara Johnson', age: 26, location: 'Nairobi, Kenya', badge: 'Premium', interests: ['Travel', 'Music'] },
+        { name: 'Chidi Okafor', age: 29, location: 'Lagos, Nigeria', badge: 'Verified', interests: ['Sports', 'Cooking'] },
+        { name: 'Zara Mensah', age: 24, location: 'Accra, Ghana', badge: 'Premium', interests: ['Art', 'Reading'] },
+        { name: 'Kwame Asante', age: 31, location: 'Johannesburg, SA', badge: 'Verified', interests: ['Travel', 'Sports'] },
+        { name: 'Nia Williams', age: 27, location: 'Cairo, Egypt', badge: 'Premium', interests: ['Music', 'Dancing'] },
+        { name: 'Jabari Cole', age: 30, location: 'Dakar, Senegal', badge: 'Verified', interests: ['Movies', 'Cooking'] }
+      ];
+
+      return (
+        <div className="dashboard">
+          <div className="dashboard-container">
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem'}}>
+              <h1 className="section-title" style={{textAlign: 'left', marginBottom: '0'}}>Discover Matches</h1>
+              {userData.subscription === 'free' && (
+                <button className="btn btn-secondary" onClick={() => navigate('subscription')}>
+                  <Star size={20} /> Upgrade to Premium
+                </button>
+              )}
+            </div>
+
+            {userData.subscription === 'free' && (
+              <div style={{
+                background: 'linear-gradient(135deg, var(--gold), #FFD700)',
+                padding: '1.5rem 2rem',
+                borderRadius: '20px',
+                marginBottom: '2rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center'
+              }}>
+                <div>
+                  <h3 style={{fontWeight: '700', marginBottom: '0.5rem'}}>Unlock Unlimited Profiles</h3>
+                  <p style={{opacity: 0.9}}>Upgrade to premium to view all profiles and send unlimited messages</p>
+                </div>
+                <button className="btn btn-primary" onClick={() => navigate('subscription')}>Upgrade Now</button>
+              </div>
+            )}
+
+            <div className="profiles-grid">
+              {profiles.map((profile, idx) => (
+                <div key={idx} className="profile-card" style={{opacity: userData.subscription === 'free' && idx > 2 ? 0.5 : 1}}>
+                  <div className="profile-image" />
+                  <div className="profile-info">
+                    <h3 className="profile-name">{profile.name}</h3>
+                    <p className="profile-details">{profile.age} • {profile.location}</p>
+                    <div className="profile-badges">
+                      <span className={profile.badge === 'Premium' ? 'badge badge-premium' : 'badge'}>{profile.badge}</span>
+                      {profile.interests.map(interest => (
+                        <span key={interest} className="badge">{interest}</span>
+                      ))}
+                    </div>
+                    {userData.subscription === 'free' && idx > 2 && (
+                      <button className="btn btn-primary" style={{width: '100%', marginTop: '1rem'}} onClick={() => navigate('subscription')}>
+                        Unlock Profile
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function SubscriptionPage({ navigate, userData, setUserData }) {
+      return (
+        <div className="dashboard">
+          <div className="dashboard-container">
+            <h1 className="section-title">Choose Your Plan</h1>
+            <p className="section-subtitle">Upgrade to unlock premium features and find your perfect match faster</p>
+
+            <div className="plans-grid">
+              <div className="plan-card">
+                <div className="plan-name">Free</div>
+                <div className="plan-price">$0</div>
+                <div className="plan-period">Forever</div>
+                <ul className="plan-features">
+                  <li><Check size={20} /> View 3 profiles per day</li>
+                  <li><Check size={20} /> Basic search filters</li>
+                  <li><Check size={20} /> Send 5 messages per day</li>
+                  <li><Check size={20} /> Standard support</li>
+                </ul>
+                <button className="btn btn-outline" style={{width: '100%'}}>Current Plan</button>
+              </div>
+
+              <div className="plan-card plan-featured">
+                <div className="plan-badge">Most Popular</div>
+                <div className="plan-name">Gold</div>
+                <div className="plan-price">$29</div>
+                <div className="plan-period">per month</div>
+                <ul className="plan-features">
+                  <li><Check size={20} /> View 50 profiles per day</li>
+                  <li><Check size={20} /> Advanced search filters</li>
+                  <li><Check size={20} /> Unlimited messages</li>
+                  <li><Check size={20} /> See who liked you</li>
+                  <li><Check size={20} /> Priority support</li>
+                  <li><Check size={20} /> Profile boost</li>
+                </ul>
+                <button 
+                  className="btn btn-secondary" 
+                  style={{width: '100%'}}
+                  onClick={() => {
+                    setUserData({...userData, subscription: 'gold'});
+                    alert('Payment processing would happen here. For demo, subscription updated!');
+                    navigate('dashboard');
+                  }}
+                >
+                  <CreditCard size={20} /> Subscribe Now
+                </button>
+              </div>
+
+              <div className="plan-card">
+                <div className="plan-name">Platinum</div>
+                <div className="plan-price">$49</div>
+                <div className="plan-period">per month</div>
+                <ul className="plan-features">
+                  <li><Check size={20} /> Unlimited profile views</li>
+                  <li><Check size={20} /> All Gold features</li>
+                  <li><Check size={20} /> Advanced compatibility matching</li>
+                  <li><Check size={20} /> Video chat enabled</li>
+                  <li><Check size={20} /> VIP badge on profile</li>
+                  <li><Check size={20} /> Monthly profile optimization</li>
+                  <li><Check size={20} /> 24/7 premium support</li>
+                </ul>
+                <button 
+                  className="btn btn-primary" 
+                  style={{width: '100%'}}
+                  onClick={() => {
+                    setUserData({...userData, subscription: 'platinum'});
+                    alert('Payment processing would happen here. For demo, subscription updated!');
+                    navigate('dashboard');
+                  }}
+                >
+                  <CreditCard size={20} /> Subscribe Now
+                </button>
+              </div>
+            </div>
+
+            <div style={{textAlign: 'center', marginTop: '3rem', padding: '2rem', background: 'white', borderRadius: '20px'}}>
+              <h3 style={{fontSize: '1.5rem', marginBottom: '1rem', color: 'var(--primary-blue)'}}>Secure Payment</h3>
+              <p style={{color: 'var(--text-light)'}}>All transactions are encrypted and secure. We accept all major credit cards.</p>
+              <div style={{display: 'flex', gap: '2rem', justifyContent: 'center', marginTop: '1.5rem', flexWrap: 'wrap'}}>
+                <span style={{padding: '0.5rem 1rem', background: 'var(--light-blue)', borderRadius: '10px', fontWeight: '600'}}>💳 Visa</span>
+                <span style={{padding: '0.5rem 1rem', background: 'var(--light-blue)', borderRadius: '10px', fontWeight: '600'}}>💳 Mastercard</span>
+                <span style={{padding: '0.5rem 1rem', background: 'var(--light-blue)', borderRadius: '10px', fontWeight: '600'}}>💳 Amex</span>
+                <span style={{padding: '0.5rem 1rem', background: 'var(--light-blue)', borderRadius: '10px', fontWeight: '600'}}>💳 PayPal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function AdminPanel({ navigate }) {
+      const users = [
+        { id: 1, name: 'Sarah Okonkwo', email: 'sarah@email.com', subscription: 'Platinum', status: 'Active', joined: '2024-01-15' },
+        { id: 2, name: 'Amara Johnson', email: 'amara@email.com', subscription: 'Gold', status: 'Active', joined: '2024-02-20' },
+        { id: 3, name: 'Chidi Okafor', email: 'chidi@email.com', subscription: 'Free', status: 'Active', joined: '2024-03-10' },
+        { id: 4, name: 'Zara Mensah', email: 'zara@email.com', subscription: 'Platinum', status: 'Active', joined: '2024-03-15' },
+        { id: 5, name: 'Kwame Asante', email: 'kwame@email.com', subscription: 'Free', status: 'Pending', joined: '2024-03-25' }
+      ];
+
+      return (
+        <div className="admin-panel">
+          <div className="admin-container">
+            <h1 className="section-title" style={{textAlign: 'left', marginBottom: '3rem'}}>Admin Dashboard</h1>
+
+            <div className="stats-grid">
+              <div className="stat-card">
+                <div className="stat-value">12,458</div>
+                <div className="stat-label">Total Users</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-value">3,892</div>
+                <div className="stat-label">Premium Users</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-value">$87,450</div>
+                <div className="stat-label">Monthly Revenue</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-value">245</div>
+                <div className="stat-label">New This Week</div>
+              </div>
+            </div>
+
+            <div className="data-table">
+              <div className="table-header">User Management</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subscription</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {users.map(user => (
+                    <tr key={user.id}>
+                      <td>{user.id}</td>
+                      <td style={{fontWeight: '600'}}>{user.name}</td>
+                      <td>{user.email}</td>
+                      <td>
+                        <span className={user.subscription === 'Platinum' || user.subscription === 'Gold' ? 'badge badge-premium' : 'badge'}>
+                          {user.subscription}
+                        </span>
+                      </td>
+                      <td>
+                        <span className="badge" style={{background: user.status === 'Active' ? '#d4edda' : '#fff3cd', color: user.status === 'Active' ? '#155724' : '#856404'}}>
+                          {user.status}
+                        </span>
+                      </td>
+                      <td>{user.joined}</td>
+                      <td>
+                        <button className="btn btn-outline" style={{padding: '0.5rem 1rem', fontSize: '0.85rem'}}>
+                          View
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<AfricanDatingConnections />);
+  </script>
+</body>
+</html>
